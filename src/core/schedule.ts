@@ -298,7 +298,8 @@ function takeoverAt(
   return null;
 }
 
-function isRamadan(d: Date, s: Settings): boolean {
+/** Whether `d`'s day is in Ramadan (or Ramadan mode is on). */
+export function isRamadan(d: Date, s: Settings): boolean {
   if (s.ramadan !== 'auto') return s.ramadan === 'on';
   return hijriDate(d, s.hijriOffset).month === 9;
 }
@@ -393,4 +394,38 @@ export function clockState(
     tahajjud,
     duha: new Date(days.today.sunrise.getTime() + SUNRISE_MAKRUH),
   };
+}
+
+/** One of the six times the large-text layouts list: the five athans and sunrise. */
+export interface DayMark {
+  key: PrayerKey | 'sunrise';
+  /** 'jumuah' for Dhuhr on Fridays when Jumu'ah is on. */
+  name: PeriodKey;
+  at: Date;
+  now: boolean;
+  next: boolean;
+}
+
+/**
+ * Today's athans with sunrise after Fajr, marking the one now in and the next.
+ * Sunrise ends Fajr, so it is next during Fajr and current until Dhuhr. The
+ * current and next marks carry their own times: before Fajr the current mark
+ * is yesterday's Isha, after Isha the next is tomorrow's Fajr.
+ */
+export function dayMarks(st: ClockState): DayMark[] {
+  const t = st.now.getTime();
+  const sunrise = st.today.sunrise.getTime();
+  let now: Slot | 'sunrise' = st.current;
+  let next: Slot | 'sunrise' = st.next;
+  if (sunrise > st.current.athan.getTime() && sunrise <= t) now = 'sunrise';
+  if (sunrise > t && sunrise < st.next.athan.getTime()) next = 'sunrise';
+  const mark = (key: DayMark['key'], name: PeriodKey, at: Date): DayMark => {
+    const isNow = now === 'sunrise' ? key === 'sunrise' : key === now.prayer;
+    const isNext = next === 'sunrise' ? key === 'sunrise' : key === next.prayer;
+    const own = isNow && now !== 'sunrise' ? now : isNext && next !== 'sunrise' ? next : null;
+    return { key, name: own?.name ?? name, at: own?.athan ?? at, now: isNow, next: isNext };
+  };
+  const out = st.slots.map((s) => mark(s.prayer, s.name, s.athan));
+  out.splice(1, 0, mark('sunrise', 'sunrise', st.today.sunrise));
+  return out;
 }

@@ -35,6 +35,25 @@ flowchart LR
 *Stop the athan* and the × on the other screens close only that screen; the
 screens after it still come.
 
+## Large text
+
+Settings → Display → *Large text* sets the times big enough to read from
+across a room, in every theme, on a tablet or a phone in either orientation:
+
+- **Classic** and **Calligraphy**: a timetable of the day (Fajr, Sunrise,
+  Dhuhr, Asr, Maghrib, Isha) with the current time highlighted and the time
+  left to the next; Classic keeps the red medallion for the next one.
+- **Kids**: "It's time for" and "Next is" in the clouds, the five times on
+  the cards.
+- **Gallery**: the clock and the next prayer over the photo, the five times
+  along the foot.
+- **Night**: a larger clock with Fajr and the last third of the night.
+
+During Fajr the next time shown is sunrise. The large views leave out the
+iqamah times, the verse/hadith/dua of the day and the taglines; they keep
+the weather, the makruh notice and the Jumu'ah times on Fridays. The athan
+screens get a larger headline and countdown label.
+
 ## Photos and backgrounds
 
 All photographs form one library: 52 bundled photos plus any you add from

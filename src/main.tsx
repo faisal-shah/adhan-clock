@@ -20,6 +20,7 @@ import './styles/kids.css';
 import './styles/gallery.css';
 import './styles/night.css';
 import './styles/takeover.css';
+import './styles/large.css';
 import './styles/settings.css';
 
 import { render } from 'preact';
@@ -33,6 +34,7 @@ import { App } from './ui/App';
 
 effect(() => {
   document.documentElement.dataset.motion = settings.value.motion;
+  document.documentElement.dataset.text = settings.value.largeText ? 'large' : 'normal';
 });
 
 void loadMedia();

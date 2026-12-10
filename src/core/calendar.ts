@@ -87,6 +87,14 @@ export function countdownFace(ms: number): CountdownFace {
   return { value: `${m}:${String(s).padStart(2, '0')}`, unit: 'MIN' };
 }
 
+/** Time left in words, rounded up to the minute: "8 min", "2 hr 18 min", "3 hr". */
+export function durationWords(ms: number): string {
+  const mins = minutesLeft(ms);
+  if (mins < 60) return `${mins} min`;
+  const h = Math.floor(mins / 60);
+  return mins % 60 ? `${h} hr ${mins % 60} min` : `${h} hr`;
+}
+
 /** Whole minutes remaining, rounded up, for the round "NEXT IN 8" medallions. */
 export function minutesLeft(ms: number): number {
   return Math.max(0, Math.ceil(ms / 60000));

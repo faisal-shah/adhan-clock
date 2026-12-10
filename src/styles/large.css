@@ -1,0 +1,1013 @@
+/*
+ * Large text: every theme with the day's times set big. Type goes straight
+ * onto the theme's own surfaces (scrims, frosted glass, fading hairlines),
+ * never into new solid boxes. Portrait screens get a 1000x1600 canvas.
+ */
+
+@media (orientation: portrait) {
+  html[data-text='large'] {
+    font-size: min(1vw, 0.625vh);
+  }
+}
+
+.lgx .lg-k {
+  font: 600 3.2rem/1.15 var(--sans);
+  letter-spacing: 0.16em;
+}
+
+.lgx .t small {
+  font-size: 0.4em;
+}
+
+.lg-wx {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font: 500 4.6rem var(--sans);
+}
+
+.lg-wx svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+
+/* A pill while it fits on a line, a rounded block when it wraps. */
+.lgx .makruh {
+  display: block;
+  margin-top: 1.6rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 3rem;
+  font-size: 2.8rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.lgx .makruh-dot {
+  display: inline-block;
+  margin-right: 1rem;
+  vertical-align: 0.2em;
+}
+
+.lgx .makruh .t small {
+  font-size: 0.75em;
+}
+
+/* Clear of the timetable names along the left edge. */
+.stage.lg .gear {
+  left: 0.6rem;
+}
+
+/* --- Timetable (Classic, Calligraphy) --- */
+
+.lg-table {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+}
+
+.lg-row {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 3.6rem;
+  border-radius: 2.4rem;
+}
+
+/* A hairline under each row that fades out at both ends. */
+.lg-row::after {
+  content: '';
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  bottom: 0;
+  height: 0.2rem;
+  background: linear-gradient(90deg, transparent, var(--hair), transparent);
+}
+
+.lg-row:last-child::after,
+.lg-row.cur::after,
+.lg-row:has(+ .cur)::after {
+  display: none;
+}
+
+.lg-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.lg-name em {
+  font: 600 3.2rem/1.15 var(--sans);
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.lg-name em .t small {
+  font-size: 0.7em;
+}
+
+.lg-row > .t {
+  font: 400 12.4rem/1 var(--serif-display);
+  white-space: nowrap;
+}
+
+/* --- Five across (Gallery) --- */
+
+.lg-five {
+  position: absolute;
+  display: flex;
+}
+
+.lg-five > div {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.lg-five > div + div::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  bottom: 15%;
+  width: 0.2rem;
+  background: linear-gradient(180deg, transparent, var(--hair), transparent);
+}
+
+/* ================= CLASSIC ================= */
+
+.cl.lgx {
+  --hair: rgba(160, 124, 60, 0.45);
+}
+
+.cl-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60rem 60rem at 26% 50%, rgba(255, 255, 255, 0.9), transparent 72%);
+}
+
+.cl-table {
+  left: 2rem;
+  top: 2rem;
+  bottom: 9.5rem;
+  width: 94rem;
+  color: #2b2620;
+}
+
+.cl-table .lg-name > span {
+  font: 600 6.6rem/1.1 var(--sans);
+  letter-spacing: 0.1em;
+  color: #6d6457;
+}
+
+.cl-table .cur {
+  background: linear-gradient(90deg, rgba(53, 185, 173, 0.24), rgba(26, 143, 134, 0.05));
+  box-shadow: inset 0.8rem 0 0 #1a8f86;
+}
+
+.cl-table .cur,
+.cl-table .cur .lg-name > span {
+  color: #0f746d;
+}
+
+.cl-table .nxt .lg-name > span {
+  color: #2b2620;
+}
+
+.cl-table em {
+  color: #8a7c66;
+}
+
+.cl-table .lg-in {
+  color: #c11d24;
+}
+
+.cl-side {
+  position: absolute;
+  right: 2rem;
+  top: 2rem;
+  bottom: 9.5rem;
+  width: 60rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cl.lgx .cl-clock {
+  margin: 0;
+  font-size: 18rem;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+
+.cl.lgx .cl-date {
+  margin-top: 1.4rem;
+  font-size: 2.8rem;
+}
+
+.cl-wx {
+  margin-top: 1.4rem;
+  color: #3b352c;
+}
+
+.cl-wx svg {
+  color: #e09a2c;
+}
+
+.cl-side .makruh {
+  background: rgba(150, 40, 25, 0.1);
+  color: #8a2a1a;
+  backdrop-filter: none;
+}
+
+.lg-medal.cl-medal {
+  flex: none;
+  margin: auto 0 0;
+  width: 52rem;
+  height: 52rem;
+}
+
+.lg-medal .cl-medal-face {
+  inset: 3rem;
+}
+
+.lg-medal .cl-medal-sub {
+  font: 600 3rem var(--sans);
+  letter-spacing: 0.24em;
+}
+
+.lg-medal .cl-medal-name {
+  font: 600 6.2rem/1.1 var(--sans);
+  letter-spacing: 0.08em;
+}
+
+.lg-medal .cl-medal-num {
+  margin: 0;
+  font-size: 11.4rem;
+  white-space: nowrap;
+}
+
+.cl-medal-in {
+  margin-top: 0.4rem;
+  font: 500 4.2rem var(--sans);
+  color: #ffd98a;
+}
+
+/* ================= CALLIGRAPHY ================= */
+
+.ct.lgx {
+  --hair: rgba(227, 181, 94, 0.6);
+  --accent: var(--gold);
+  --shade: 4, 10, 24;
+}
+
+.ct.lgx.tone-dark {
+  --hair: rgba(139, 90, 43, 0.5);
+  --accent: #8b5a2b;
+  --shade: 255, 251, 244;
+}
+
+/*
+ * A museum object's box is the left half, under the timetable: show only its
+ * blurred backdrop there rather than a pale panel behind the times.
+ */
+.ct.lgx .ph-object {
+  display: none;
+}
+
+.ct-lgscrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--shade), 0.82) 0%, rgba(var(--shade), 0.62) 45%, transparent 64%);
+}
+
+.ct.lgx .ct-right {
+  right: 1rem;
+  top: 2rem;
+  width: 68rem;
+}
+
+.ct.lgx .ct-clock {
+  font-size: 20rem;
+  white-space: nowrap;
+}
+
+.ct.lgx .ct-date {
+  font-size: 3rem;
+}
+
+.ct.lgx .ct-word {
+  --art-max-w: 60rem;
+  font-size: 17rem;
+  height: 30rem;
+  margin-top: 1rem;
+}
+
+.ct.lgx .ct-headline {
+  margin-top: -1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.4rem;
+}
+
+.ct.lgx .ct-headline .big {
+  font-size: 8.8rem;
+}
+
+.ct.lgx .ct-headline .small {
+  font-size: 4.4rem;
+}
+
+.ct-wx {
+  margin-top: 2.4rem;
+  text-shadow: 0 0.1rem 1rem rgba(var(--shade), 0.5);
+}
+
+.ct-wx svg {
+  color: var(--accent);
+}
+
+.ct-table {
+  left: 2rem;
+  top: 2rem;
+  bottom: 2rem;
+  width: 89rem;
+  text-shadow: 0 0.2rem 1.4rem rgba(var(--shade), 0.5);
+}
+
+.ct-table .lg-name > span {
+  font: 400 7rem/1.1 var(--serif-caps);
+  letter-spacing: 0.08em;
+}
+
+.ct-table em {
+  color: var(--accent);
+}
+
+.ct-table .cur {
+  background: linear-gradient(90deg, rgba(227, 181, 94, 0.42), rgba(227, 181, 94, 0.08) 70%, transparent);
+  box-shadow: inset 0.6rem 0 0 var(--gold);
+}
+
+.tone-dark .ct-table .cur {
+  background: linear-gradient(90deg, rgba(185, 134, 79, 0.36), rgba(185, 134, 79, 0.06) 70%, transparent);
+  box-shadow: inset 0.6rem 0 0 var(--bronze-2);
+}
+
+.ct-table .cur .lg-name > span,
+.ct-table .cur > .t {
+  color: var(--gold-soft);
+}
+
+.tone-dark .ct-table .cur .lg-name > span,
+.tone-dark .ct-table .cur > .t {
+  color: #5a3714;
+}
+
+/* ================= KIDS ================= */
+
+.kd.lgx .kd-clock {
+  top: 1.5rem;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.kd.lgx .kd-hm {
+  font-size: 22rem;
+}
+
+.kd.lgx .kd-ampm {
+  margin-top: 3rem;
+  font-size: 6.4rem;
+}
+
+.kd-cloud.lg-sun {
+  left: 1rem;
+  top: 1rem;
+  width: 44rem;
+  height: 23rem;
+}
+
+.kd.lgx .kd-cl-row {
+  font: 600 5.6rem/1.1 var(--sans);
+  gap: 1.6rem;
+}
+
+.kd.lgx .kd-cl-row span:first-child {
+  width: 12rem;
+  text-align: right;
+  font: 500 3.2rem var(--sans);
+  color: #4a6b78;
+}
+
+.kd.lgx .kd-cl-row span:last-child {
+  font: inherit;
+  color: #111;
+}
+
+/* In front of the sun, clear of the clock. */
+.kd-cloud.lg-wxc {
+  right: 12rem;
+  top: 12rem;
+  width: 24rem;
+  height: 13rem;
+  animation-delay: -4s;
+}
+
+.kd.lgx .kd-weather svg {
+  width: 5rem;
+  height: 5rem;
+}
+
+.kd.lgx .kd-weather b {
+  font-size: 4rem;
+}
+
+/* Taller screens than the canvas spread the clouds and cards down the extra height. */
+.kd.lgx {
+  --extra: max(0rem, 100% - 100rem);
+}
+
+.kd-cloud.lg-now,
+.kd-cloud.lg-next {
+  top: calc(25.5rem + var(--extra) / 4);
+  height: 34rem;
+}
+
+.kd-cloud.lg-now {
+  left: 4rem;
+  width: 70rem;
+  animation-duration: 17s;
+}
+
+.kd-cloud.lg-next {
+  right: 4rem;
+  width: 78rem;
+  animation-duration: 15s;
+  animation-delay: -7s;
+}
+
+.lg-now path {
+  fill: #fff6c9;
+  stroke: #f4c430;
+}
+
+.kd-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 2rem;
+  white-space: nowrap;
+}
+
+.kd-big > span {
+  font: 600 4.2rem var(--sans);
+  color: #4a6b78;
+}
+
+.kd-big b {
+  font: 700 9.2rem/1.1 var(--sans);
+  color: #1a2340;
+}
+
+.lg-next .kd-big b {
+  font-size: 7.6rem;
+  color: #0b3d52;
+}
+
+.kd.lgx .kd-cards {
+  left: 3rem;
+  right: 3rem;
+  top: calc(62rem + var(--extra) / 2);
+  gap: 2.4rem;
+}
+
+.kd.lgx .kd-card {
+  flex: 1;
+  width: auto;
+  padding: 1.8rem 0 2rem;
+}
+
+.kd.lgx .kd-card-name {
+  font-size: 3.8rem;
+}
+
+.kd.lgx .kd-card-time {
+  margin-top: 0.4rem;
+  font-size: 8.8rem;
+  white-space: nowrap;
+}
+
+.kd.lgx .kd-card:not(.current) .kd-card-time {
+  color: #fff;
+}
+
+/* ================= GALLERY ================= */
+
+.gl.lgx {
+  --hair: rgba(255, 255, 255, 0.28);
+}
+
+.gl.lgx .gl-scrim {
+  background:
+    radial-gradient(95rem 62rem at 100% 0%, rgba(3, 6, 14, 0.82) 0%, rgba(3, 6, 14, 0.45) 45%, transparent 75%),
+    linear-gradient(0deg, rgba(3, 6, 14, 0.88) 0%, rgba(3, 6, 14, 0.45) 26%, transparent 44%);
+}
+
+.lg-gtop {
+  position: absolute;
+  right: 4rem;
+  top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  color: #fff;
+  text-shadow: 0 0.2rem 1.6rem rgba(0, 0, 0, 0.55);
+}
+
+.gl.lgx .gl-clock {
+  font-size: 21rem;
+  white-space: nowrap;
+}
+
+.lg-gdate {
+  margin-top: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  font: 500 3.2rem var(--sans);
+  letter-spacing: 0.06em;
+}
+
+.gl-wx {
+  font-size: 4rem;
+}
+
+.gl-wx svg {
+  color: var(--gold);
+}
+
+.lg-gnext {
+  margin-top: 1.4rem;
+  display: flex;
+  align-items: baseline;
+  gap: 1.8rem;
+  font: 400 8rem var(--serif-caps);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.lg-gnext .lg-k {
+  font-size: 2.8rem;
+  color: var(--gold);
+}
+
+.lg-gnext .t {
+  font: 400 10.4rem/1 var(--serif-display);
+  color: var(--gold-soft);
+}
+
+.lg-gin {
+  font: 500 4.4rem var(--sans);
+  color: var(--gold-soft);
+}
+
+/*
+ * Museum objects and calligraphy pieces sit left of the clock, above the
+ * times (the object box from photo-layout.json is set inline).
+ */
+.gl.lgx .ph-object {
+  left: 3% !important;
+  top: 5% !important;
+  width: 56% !important;
+  height: 69% !important;
+}
+
+.gl.lgx .gl-art-piece {
+  left: 4rem;
+  top: 5rem;
+  width: 86rem;
+  height: 66rem;
+  transform: none;
+  align-items: center;
+  font-size: 40rem;
+  --art-max-w: 80rem;
+}
+
+.lg-gcap {
+  position: absolute;
+  left: 5rem;
+  bottom: 25rem;
+  max-width: 80rem;
+  padding-left: 1.8rem;
+  border-left: 0.3rem solid var(--gold);
+  font: 400 3.2rem var(--serif-caps);
+  color: #fff;
+  text-shadow: 0 0.2rem 1.2rem rgba(0, 0, 0, 0.6);
+  opacity: 0.9;
+}
+
+.gl-five {
+  left: 2rem;
+  right: 2rem;
+  bottom: 2rem;
+  height: 20rem;
+  border-radius: 3rem;
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.25), rgba(10, 14, 26, 0.6));
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 0 0 0.15rem rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: 400 9.6rem/1.05 var(--serif-display);
+}
+
+.gl-five .lg-k {
+  opacity: 0.85;
+}
+
+.gl-five .cur {
+  color: var(--gold-soft);
+}
+
+.gl-five .cur .lg-k {
+  color: var(--gold);
+  opacity: 1;
+}
+
+.gl-five .cur::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 1.6rem;
+  height: 0.3rem;
+  background: var(--gold);
+}
+
+.gl-five .nxt .lg-k {
+  color: var(--gold-soft);
+  opacity: 1;
+}
+
+/* ================= NIGHT ================= */
+
+.nt-lg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 60s linear;
+}
+
+.nt.lgx .nt-clock {
+  font-size: 28rem;
+  white-space: nowrap;
+}
+
+.nt.lgx .nt-date {
+  font-size: 3.4rem;
+}
+
+.nt-lgrow {
+  margin-top: 5rem;
+  display: flex;
+  gap: 14rem;
+  opacity: 0.85;
+}
+
+.nt-lgrow > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 400 13rem/1.05 var(--serif-display);
+  white-space: nowrap;
+}
+
+.nt-lgrow .lg-k {
+  font-size: 3.6rem;
+  color: #a8987a;
+}
+
+.nt-lgrow .lg-sub {
+  font: 500 4.2rem var(--sans);
+  color: #a8987a;
+}
+
+/* ================= ATHAN SCREENS ================= */
+
+.stage.lg .tk-top .clock {
+  font-size: 9rem;
+}
+
+.stage.lg .tk-top-date {
+  font-size: 2.6rem;
+}
+
+.stage.lg .tk-headline {
+  margin-top: 1.5rem;
+}
+
+.stage.lg .tk-headline .big {
+  font-size: 11rem;
+}
+
+.stage.lg .tk-headline .small {
+  font-size: 6rem;
+}
+
+.stage.lg .tk-tags {
+  display: none;
+}
+
+.stage.lg .tk-ring-label {
+  font-size: 7.4rem;
+}
+
+.stage.lg .tk-ring-sub {
+  font-size: 2.8rem;
+}
+
+.stage.lg .tk-count-foot {
+  font-size: 4rem;
+}
+
+/* ================= PORTRAIT ================= */
+
+@media (orientation: portrait) {
+  /* Classic: clock and medallion above, the timetable below. */
+  .cl-side {
+    left: 3rem;
+    width: auto;
+    bottom: auto;
+    height: 46rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-auto-rows: min-content;
+    align-content: center;
+    justify-items: center;
+  }
+
+  .cl-side > :not(.lg-medal) {
+    grid-column: 1;
+  }
+
+  .cl.lgx .cl-clock {
+    font-size: 15rem;
+  }
+
+  .cl.lgx .cl-date {
+    font-size: 2.6rem;
+    line-height: 1.4;
+  }
+
+  .cl.lgx .cl-date span {
+    display: block;
+  }
+
+  .cl.lgx .cl-date .sep {
+    display: none;
+  }
+
+  .lg-medal.cl-medal {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin: 0;
+    width: 42rem;
+    height: 42rem;
+  }
+
+  .lg-medal .cl-medal-name {
+    font-size: 4.6rem;
+  }
+
+  .lg-medal .cl-medal-num {
+    font-size: 8.6rem;
+  }
+
+  .lg-medal .cl-medal-in {
+    font-size: 3rem;
+  }
+
+  .cl-glow {
+    background: radial-gradient(70rem 80rem at 50% 64%, rgba(255, 255, 255, 0.9), transparent 72%);
+  }
+
+  .cl-table {
+    top: 50rem;
+    right: 2rem;
+    width: auto;
+  }
+
+  .lg-row > .t {
+    font-size: 13.4rem;
+  }
+
+  .lg-name em {
+    font-size: 3.8rem;
+  }
+
+  /* Calligraphy: clock, word and headline above, the timetable on a rising scrim. */
+  .ct.lgx .ct-right {
+    left: 3rem;
+    right: 3rem;
+    top: 2rem;
+    width: auto;
+  }
+
+  .ct.lgx .ct-clock {
+    font-size: 17rem;
+  }
+
+  .ct.lgx .ct-word {
+    font-size: 15rem;
+    height: 22rem;
+    margin-top: 0.5rem;
+  }
+
+  .ct.lgx .ct-headline .big {
+    font-size: 7rem;
+  }
+
+  .ct.lgx .ct-headline .small {
+    font-size: 3.8rem;
+  }
+
+  .ct-wx {
+    margin-top: 1.4rem;
+  }
+
+  .ct-lgscrim {
+    background:
+      linear-gradient(180deg, rgba(var(--shade), 0.8) 0%, rgba(var(--shade), 0.62) 30%, transparent 48%),
+      linear-gradient(0deg, rgba(var(--shade), 0.84) 0%, rgba(var(--shade), 0.64) 50%, transparent 68%);
+  }
+
+  .ct-table {
+    top: 66rem;
+    right: 2rem;
+    width: auto;
+  }
+
+  /* Kids: clouds stacked under the clock, the cards in two rows. */
+  .kd.lgx {
+    --extra: max(0rem, 100% - 160rem);
+  }
+
+  .kd.lgx .kd-clock {
+    justify-content: flex-start;
+    padding-left: 5rem;
+  }
+
+  .kd.lgx .kd-hm {
+    font-size: 18rem;
+  }
+
+  .kd-cloud.lg-sun {
+    left: 3rem;
+    top: calc(24rem + var(--extra) / 6);
+  }
+
+  .kd-cloud.lg-wxc {
+    right: 6rem;
+    top: calc(28rem + var(--extra) / 6);
+  }
+
+  .kd-cloud.lg-now,
+  .kd-cloud.lg-next {
+    left: 8rem;
+    right: auto;
+    width: 84rem;
+    height: 29rem;
+  }
+
+  .kd-cloud.lg-now {
+    top: calc(45rem + var(--extra) / 3);
+  }
+
+  .kd-cloud.lg-next {
+    top: calc(76rem + var(--extra) / 2);
+  }
+
+  .kd.lgx .kd-cards {
+    left: 4rem;
+    right: 4rem;
+    top: calc(107rem + var(--extra) * 2 / 3);
+    flex-wrap: wrap;
+    row-gap: 2.6rem;
+  }
+
+  .lg-next .kd-big b {
+    font-size: 7.2rem;
+  }
+
+  .kd.lgx .kd-card {
+    flex: 0 0 28rem;
+    padding: 1.4rem 0 1.6rem;
+  }
+
+  .kd.lgx .kd-card-time {
+    font-size: 7.6rem;
+  }
+
+  /* Gallery: the five times as a list on the glass. */
+  .lg-gtop {
+    left: 3rem;
+    right: 3rem;
+  }
+
+  .gl.lgx .gl-scrim {
+    background:
+      linear-gradient(180deg, rgba(3, 6, 14, 0.8) 0%, rgba(3, 6, 14, 0.4) 26%, transparent 40%),
+      linear-gradient(0deg, rgba(3, 6, 14, 0.85) 0%, rgba(3, 6, 14, 0.4) 36%, transparent 52%);
+  }
+
+  .gl-five {
+    height: 68rem;
+    font-size: 11rem;
+    flex-direction: column;
+    padding: 1rem 0;
+  }
+
+  .gl-five > div {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 4rem;
+  }
+
+  .gl-five > div + div::before {
+    left: 3rem;
+    right: 3rem;
+    top: 0;
+    bottom: auto;
+    width: auto;
+    height: 0.2rem;
+    background: linear-gradient(90deg, transparent, var(--hair), transparent);
+  }
+
+  .gl-five .lg-k {
+    font-size: 4rem;
+  }
+
+  .gl-five .cur::after {
+    left: 0;
+    right: auto;
+    top: 25%;
+    bottom: 25%;
+    width: 0.4rem;
+    height: auto;
+  }
+
+  .lg-gcap {
+    bottom: 73rem;
+  }
+
+  .gl.lgx .ph-object {
+    left: 5rem !important;
+    top: 44rem !important;
+    width: calc(100% - 10rem) !important;
+    height: calc(100% - 124rem) !important;
+  }
+
+  .gl.lgx .gl-art-piece {
+    left: 5rem;
+    right: 5rem;
+    top: 46rem;
+    bottom: 80rem;
+    width: auto;
+    height: auto;
+    font-size: 34rem;
+    --art-max-w: 90rem;
+  }
+
+  .stage.lg .tk-dua-card {
+    box-sizing: border-box;
+    max-width: 94vw;
+    padding: 4rem 4.4rem;
+  }
+
+  /* Night: the two times stacked. */
+  .nt.lgx .nt-clock {
+    font-size: 22rem;
+  }
+
+  .nt-lgrow {
+    flex-direction: column;
+    gap: 5rem;
+  }
+}

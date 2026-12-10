@@ -42,7 +42,7 @@ export function currentPiece(now: Date): Piece | null {
   return order[slot % order.length];
 }
 
-function ArtPiece({ art }: { art: CalligraphyArt }) {
+export function ArtPiece({ art }: { art: CalligraphyArt }) {
   return (
     <div class="gl-photo gl-art">
       <div class="gl-art-pattern" />
@@ -53,7 +53,7 @@ function ArtPiece({ art }: { art: CalligraphyArt }) {
   );
 }
 
-function caption(p: Piece): { cat: string; title: string; sub: string } {
+export function caption(p: Piece): { cat: string; title: string; sub: string } {
   if (p.kind === 'photo') return { cat: GALLERY_CATEGORIES[p.photo.category], title: p.photo.title, sub: p.photo.subtitle };
   const a = p.art;
   if (a.kind !== 'gallery') {

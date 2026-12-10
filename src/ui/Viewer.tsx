@@ -4,9 +4,7 @@ import type { ClockState } from '../core/schedule';
 import { BG_SLOTS, type BgSlot } from '../core/settings';
 import { chosenBackgrounds, clock, clockInSlot, toggleBackground, viewer, type ViewItem } from '../store';
 import { slotShort } from './settings/Library';
-import { CalligraphyTheme } from './themes/CalligraphyTheme';
-import { GalleryTheme } from './themes/GalleryTheme';
-import { Theme } from './themes/Theme';
+import { CalligraphyView, GalleryView, Theme } from './themes/Theme';
 
 export function viewLabel(item: ViewItem): string {
   switch (item.kind) {
@@ -26,11 +24,11 @@ function Content({ item, st }: { item: ViewItem; st: ClockState }) {
       return <Theme theme={item.theme} st={st} />;
     case 'background':
       // The photo as the calligraphy theme shows it during its part of today.
-      return <CalligraphyTheme st={clockInSlot(item.slot, st.today)} bg={item.photo} />;
+      return <CalligraphyView st={clockInSlot(item.slot, st.today)} bg={item.photo} />;
     case 'photo':
-      return <GalleryTheme st={st} piece={{ kind: 'photo', id: item.photo.id, photo: item.photo }} />;
+      return <GalleryView st={st} piece={{ kind: 'photo', id: item.photo.id, photo: item.photo }} />;
     case 'art':
-      return <GalleryTheme st={st} piece={{ kind: 'art', id: item.art.id, art: item.art }} />;
+      return <GalleryView st={st} piece={{ kind: 'art', id: item.art.id, art: item.art }} />;
   }
 }
 

@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { durationWords } from '../../src/core/calendar';
 import {
   SLOT_PERIOD,
   calligraphyWindowId,
   clockState,
   computeDays,
+  dayMarks,
   periodMoment,
   phaseId,
   type AthanLength,
@@ -160,5 +162,58 @@ describe('clockState', () => {
     const lastThird = state(at('23:00')).tahajjud;
     expect(state(new Date(lastThird.getTime() + 10_000), on).takeover?.kind).toBe('tahajjud');
     expect(state(new Date(lastThird.getTime() + 10_000)).takeover).toBeNull();
+  });
+});
+
+describe('dayMarks', () => {
+  const marks = (now: Date, s: Settings = CHICAGO) => dayMarks(state(now, s));
+  const nowKey = (now: Date, s?: Settings) => marks(now, s).find((m) => m.now)?.key;
+  const next = (now: Date, s?: Settings) => marks(now, s).find((m) => m.next)!;
+
+  it('lists the five athans with sunrise after Fajr, one current and one next', () => {
+    const ms = marks(at('14:00'));
+    expect(ms.map((m) => m.key)).toEqual(['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha']);
+    expect(ms.filter((m) => m.now).map((m) => m.key)).toEqual(['dhuhr']);
+    expect(ms.filter((m) => m.next).map((m) => m.key)).toEqual(['asr']);
+  });
+
+  it('makes sunrise next during Fajr and current until Dhuhr', () => {
+    expect(nowKey(at('06:30'))).toBe('fajr');
+    expect(next(at('06:30')).key).toBe('sunrise');
+    expect(nowKey(at('07:25'))).toBe('sunrise');
+    expect(nowKey(at('11:00'))).toBe('sunrise');
+    expect(next(at('11:00')).key).toBe('dhuhr');
+  });
+
+  it("gives the current and next marks their own day's times across midnight", () => {
+    const night = next(at('23:30'));
+    expect(night.key).toBe('fajr');
+    expect(night.at.getDate()).toBe(30);
+    const early = marks(at('02:00'));
+    const isha = early.find((m) => m.now)!;
+    expect(isha.key).toBe('isha');
+    expect(isha.at.getDate()).toBe(28);
+    expect(early.find((m) => m.next)!.at.getDate()).toBe(29);
+  });
+
+  it('follows Isha past midnight', () => {
+    const late: Settings = { ...CHICAGO, adjust: { ...CHICAGO.adjust, isha: 330 } };
+    expect(nowKey(at('00:10', 30), late)).toBe('maghrib');
+    expect(next(at('00:10', 30), late).key).toBe('isha');
+    expect(next(at('00:10', 30), late).at.getDate()).toBe(30);
+  });
+
+  it("names Friday Dhuhr Jumu'ah", () => {
+    expect(marks(at('10:00', 30))[2].name).toBe('jumuah');
+    expect(next(at('10:00', 30)).name).toBe('jumuah');
+  });
+});
+
+describe('durationWords', () => {
+  it('rounds up to whole minutes and drops zero minutes', () => {
+    expect(durationWords(1)).toBe('1 min');
+    expect(durationWords(8 * 60_000)).toBe('8 min');
+    expect(durationWords(59 * 60_000 + 1)).toBe('1 hr');
+    expect(durationWords((2 * 60 + 18) * 60_000)).toBe('2 hr 18 min');
   });
 });

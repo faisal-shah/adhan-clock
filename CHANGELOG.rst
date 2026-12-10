@@ -7,6 +7,12 @@ Unreleased
 Added
 ~~~~~
 
+- Large text (Settings → Display): every theme with the day's times set
+  big enough to read from across a room, on landscape and portrait
+  screens. Classic and Calligraphy show a timetable with sunrise, Kids
+  and Gallery the current and next prayer with the five times, Night a
+  larger clock. Sunrise is the next time during Fajr; iqamah times, the
+  daily verse and the taglines are left out.
 - Prayer times calculated on the device with adhan-js (ISNA, Hanafi Asr by
   default; all common methods, high-latitude rules and per-prayer
   adjustments).

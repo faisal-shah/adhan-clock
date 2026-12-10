@@ -1,4 +1,4 @@
-import { clockFace, minutesLeft } from '../../core/calendar';
+import { clockFace, durationWords } from '../../core/calendar';
 import { greetingFor, kidReminder } from '../../core/content';
 import { PERIOD_NAMES, type ClockState } from '../../core/schedule';
 import { settings } from '../../store';
@@ -7,7 +7,7 @@ import { T, WeatherGlyph, dateLine, useWeather } from '../parts';
 const CLOUD =
   'M34 86C14 86 6 64 22 55 16 36 38 22 56 33 64 12 98 6 113 26 128 13 158 20 158 44 180 42 194 66 180 80 176 85 170 86 164 86Z';
 
-function Cloud({ class: cls, children }: { class: string; children?: preact.ComponentChildren }) {
+export function Cloud({ class: cls, children }: { class: string; children?: preact.ComponentChildren }) {
   return (
     <div class={`kd-cloud ${cls}`}>
       <svg class="kd-cloud-shape" viewBox="0 0 200 92" preserveAspectRatio="none">
@@ -59,7 +59,7 @@ function Mosque() {
   );
 }
 
-function Sun() {
+export function Sun() {
   return (
     <div class="kd-sun">
       <svg class="kd-rays" viewBox="-100 -100 200 200">
@@ -100,11 +100,28 @@ function Flower({ x, k, color }: { x: number; k: number; color: string }) {
   );
 }
 
-function Star() {
+export function Star() {
   return (
     <svg class="kd-star" viewBox="0 0 24 24">
       <path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" />
     </svg>
+  );
+}
+
+/** Grass, flowers and the mosque along the foot. */
+export function Ground({ children }: { children?: preact.ComponentChildren }) {
+  return (
+    <div class="kd-ground">
+      <svg class="kd-grass" viewBox="0 0 1600 160" preserveAspectRatio="none">
+        <path d={GRASS_BACK} fill="#2f9e44" />
+        <path d={GRASS_FRONT} fill="#43c25a" />
+      </svg>
+      {FLOWERS.map(([x, k, c]) => (
+        <Flower x={x} k={k} color={c} />
+      ))}
+      <Mosque />
+      {children}
+    </div>
   );
 }
 
@@ -125,7 +142,6 @@ function WeatherCloud() {
 export function KidsTheme({ st }: { st: ClockState }) {
   const f = clockFace(st.now, settings.value.clock24h);
   const c = st.countdown;
-  const mins = minutesLeft(c.target.getTime() - st.now.getTime());
   const what =
     c.kind === 'iqamah'
       ? `${PERIOD_NAMES[c.slot.name]} iqamah`
@@ -134,7 +150,7 @@ export function KidsTheme({ st }: { st: ClockState }) {
         : c.kind === 'suhoor'
           ? 'Suhoor ends'
           : PERIOD_NAMES[c.slot.name];
-  const inText = mins >= 60 ? `${Math.floor(mins / 60)} hr ${mins % 60} min` : `${mins} min`;
+  const inText = durationWords(c.target.getTime() - st.now.getTime());
   const reminder = kidReminder(st.now, st.next, st.current);
   const greeting = greetingFor(st.now, st.hijri, st.ramadan);
   return (
@@ -206,20 +222,12 @@ export function KidsTheme({ st }: { st: ClockState }) {
         </div>
       </div>
 
-      <div class="kd-ground">
-        <svg class="kd-grass" viewBox="0 0 1600 160" preserveAspectRatio="none">
-          <path d={GRASS_BACK} fill="#2f9e44" />
-          <path d={GRASS_FRONT} fill="#43c25a" />
-        </svg>
-        {FLOWERS.map(([x, k, c]) => (
-          <Flower x={x} k={k} color={c} />
-        ))}
-        <Mosque />
+      <Ground>
         <div class="kd-reminder" key={reminder}>
           <Star />
           {reminder}
         </div>
-      </div>
+      </Ground>
     </div>
   );
 }

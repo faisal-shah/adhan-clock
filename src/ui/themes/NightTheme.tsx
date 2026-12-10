@@ -5,7 +5,7 @@ import { backgroundFor, settings } from '../../store';
 import { Clock, GreetingMark, T, dateLine } from '../parts';
 
 /** Fixed star positions (deterministic) for a quiet sky. */
-const STARS = Array.from({ length: 70 }, (_, i) => {
+export const STARS = Array.from({ length: 70 }, (_, i) => {
   const r = (n: number) => (((Math.sin(i * 91.17 + n * 12.345) * 24634.6345) % 1) + 1) % 1;
   return { x: r(1) * 100, y: r(2) * 70, s: 0.12 + r(3) * 0.28, d: r(4) * 8, o: 0.25 + r(5) * 0.55 };
 });

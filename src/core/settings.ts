@@ -121,6 +121,8 @@ export interface Settings {
   title: string;
   /** 'calm' stops decorative motion for slower tablets. */
   motion: 'full' | 'calm';
+  /** Large-text layouts of every theme, for reading the times from across a room. */
+  largeText: boolean;
 }
 
 const perPrayer = <T>(f: (p: PrayerKey) => T) => Object.fromEntries(PRAYERS.map((p) => [p, f(p)])) as Record<PrayerKey, T>;
@@ -154,6 +156,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   title: 'Home',
   motion: 'full',
+  largeText: false,
 };
 
 const ENUMS: Record<string, readonly string[]> = {

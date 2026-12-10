@@ -69,6 +69,16 @@ themes; anchor to viewport edges so other aspect ratios still look right.
 Large single-line text (clocks) needs `line-height` on the *container* too,
 or the parent's strut (Poppins, normal line-height) inflates the box.
 
+Large text (`settings.largeText`) swaps each theme for its layout in
+`themes/LargeThemes.tsx` (`Theme`, `CalligraphyView` and `GalleryView` in
+`Theme.tsx` choose; the Viewer goes through them too), styled by
+`styles/large.css` under `.lgx`. The six times and which is current or next
+come from `dayMarks()` in `schedule.ts`: sunrise is a mark, so it is next
+during Fajr and current until Dhuhr. Portrait screens with large text get a
+1000x1600 canvas (`html[data-text='large']`, set in `main.tsx`); the normal
+themes have no portrait layout. Taller-than-canvas screens spread the Kids
+clouds and cards with `--extra`.
+
 ## Visual verification
 
 Run the dev server in tmux (`tmux new -d -s adhan-dev 'npx vite --port 5173

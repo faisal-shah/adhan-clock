@@ -112,6 +112,12 @@ describe('background settings', () => {
     expect(s.jumuah.times).toEqual(['13:30']);
   });
 
+  it('keeps large text off unless it was turned on', () => {
+    expect(sanitizeSettings(undefined).largeText).toBe(false);
+    expect(sanitizeSettings({ largeText: true }).largeText).toBe(true);
+    expect(sanitizeSettings({ largeText: 'yes' }).largeText).toBe(false);
+  });
+
   it('shows uploads in the Gallery theme by default', () => {
     expect(sanitizeSettings(undefined).gallery.categories.uploads).toBe(true);
   });

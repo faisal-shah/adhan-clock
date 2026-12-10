@@ -43,7 +43,10 @@ export function App() {
   if (!st) return null;
   const theme = (isPreviewing() && previewTheme.value) || st.theme;
   return (
-    <div class={`stage theme-${theme}`} onPointerDown={() => audioBlocked.value && unlockAudio()}>
+    <div
+      class={`stage theme-${theme} ${settings.value.largeText ? 'lg' : ''}`}
+      onPointerDown={() => audioBlocked.value && unlockAudio()}
+    >
       <Crossfade k={theme} ms={1600}>
         <Theme theme={theme} st={st} />
       </Crossfade>

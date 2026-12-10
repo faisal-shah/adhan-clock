@@ -49,6 +49,63 @@ test('classic theme shows the five prayers with Dhuhr current', async ({ page })
   await expect(page.locator('.cl-medal-name')).toHaveText('ASR');
 });
 
+const largeScenes: [string, string, Record<string, unknown>, string][] = [
+  ['classic', '2026-10-29T14:53:00', {}, '.cl.lgx'],
+  ['calligraphy', '2026-10-29T12:50:00', {}, '.ct.lgx'],
+  ['kids', '2026-10-29T14:53:00', { dayTheme: 'kids' }, '.kd.lgx'],
+  ['gallery', '2026-10-29T14:53:00', { dayTheme: 'gallery' }, '.gl.lgx'],
+  ['night', '2026-10-29T23:10:00', {}, '.nt.lgx'],
+];
+
+for (const [name, now, settings, selector] of largeScenes) {
+  test(`renders large-text ${name} without errors`, async ({ page }) => {
+    const errors = await open(page, now, { ...settings, largeText: true });
+    await expect(page.locator(selector)).toBeVisible();
+    await page.waitForTimeout(500);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('large text: the timetable lists sunrise and marks the current and next times', async ({ page }) => {
+  await open(page, '2026-10-29T14:53:00', { largeText: true });
+  await expect(page.locator('.cl-table .lg-row')).toHaveCount(6);
+  await expect(page.locator('.cl-table .lg-row').nth(1)).toContainText('SUNRISE');
+  await expect(page.locator('.lg-row.cur .lg-name > span')).toHaveText('DHUHR');
+  await expect(page.locator('.lg-row.nxt em')).toHaveText('in 1 hr 13 min');
+  await expect(page.locator('.lg-medal .cl-medal-name')).toHaveText('ASR');
+  await expect(page.getByText(/iqamah/i)).toHaveCount(0);
+});
+
+test('large text: during Fajr the next time is sunrise', async ({ page }) => {
+  await open(page, '2026-10-29T06:30:00', { largeText: true, calligraphyMinutes: 0 });
+  await expect(page.locator('.lg-row.cur .lg-name > span')).toHaveText('FAJR');
+  await expect(page.locator('.lg-medal .cl-medal-name')).toHaveText('SUNRISE');
+});
+
+test('large text: suhoor and iftar follow the day of each time, not of the evening', async ({ page }) => {
+  const evening = { largeText: true, calligraphyMinutes: 0, night: { enabled: false } };
+  // 28 Ramadan: tomorrow is a fast.
+  await open(page, '2027-03-07T21:00:00', evening);
+  await expect(page.locator('.lg-row.nxt em')).toHaveText(['suhoor ends', /^in /]);
+  await expect(page.locator('.lg-row', { hasText: 'MAGHRIB' }).locator('em')).toHaveText('iftar');
+});
+
+test('large text: no suhoor on the eve of Eid', async ({ page }) => {
+  await open(page, '2027-03-08T21:00:00', { largeText: true, calligraphyMinutes: 0, night: { enabled: false } });
+  await expect(page.locator('.lg-row.nxt .lg-name > span')).toHaveText('FAJR');
+  await expect(page.locator('.lg-row.nxt em')).toHaveText([/^in /]);
+});
+
+test('large text: one switch under Display, saved with the settings', async ({ page }) => {
+  await open(page, '2026-10-29T14:53:00');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.locator('.row', { hasText: 'Large text' }).getByRole('switch').click();
+  await page.getByRole('button', { name: 'Close settings' }).click();
+  await expect(page.locator('.cl.lgx')).toBeVisible();
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('adhan-clock:settings')!));
+  expect(stored.largeText).toBe(true);
+});
+
 test('settings open, change the theme, and persist', async ({ page }) => {
   await open(page, '2026-10-29T14:53:00');
   await page.getByRole('button', { name: 'Settings' }).click();

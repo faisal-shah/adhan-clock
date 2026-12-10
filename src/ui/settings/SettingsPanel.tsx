@@ -227,6 +227,9 @@ function DisplaySection() {
           onChange={setDayTheme}
         />
       </Row>
+      <Row label="Large text" hint="Every theme with the prayer times big enough to read from across the room.">
+        <Toggle value={s.largeText} onChange={(largeText) => set(() => ({ largeText }))} />
+      </Row>
       {s.dayTheme === 'gallery' && (
         <>
           <Row label="Change the photo every">
