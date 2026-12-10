@@ -51,7 +51,8 @@ across a room, in every theme, on a tablet or a phone in either orientation:
 
 During Fajr the next time shown is sunrise. The large views leave out the
 iqamah times, the verse/hadith/dua of the day and the taglines; they keep
-the weather, the makruh notice and the Jumu'ah times on Fridays. The athan
+the weather, the makruh notice and, in Classic, Calligraphy and Kids, the
+Jumu'ah times on Fridays. The athan
 screens get a larger headline and countdown label.
 
 ## Photos and backgrounds

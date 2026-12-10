@@ -257,6 +257,26 @@
   white-space: nowrap;
 }
 
+/* Room for the makruh notice: a smaller medallion. */
+@media (orientation: landscape) {
+  .cl.mk .lg-medal.cl-medal {
+    width: 44rem;
+    height: 44rem;
+  }
+
+  .cl.mk .lg-medal .cl-medal-name {
+    font-size: 5.2rem;
+  }
+
+  .cl.mk .lg-medal .cl-medal-num {
+    font-size: 9.6rem;
+  }
+
+  .cl.mk .lg-medal .cl-medal-in {
+    font-size: 3.6rem;
+  }
+}
+
 .cl-medal-in {
   margin-top: 0.4rem;
   font: 500 4.2rem var(--sans);
@@ -510,6 +530,15 @@
   white-space: nowrap;
 }
 
+.kd.lgx .kd-card-label {
+  font: 600 2.4rem var(--sans);
+  white-space: nowrap;
+}
+
+.kd.lgx .kd-card-label small {
+  font-size: 0.7em;
+}
+
 .kd.lgx .kd-card:not(.current) .kd-card-time {
   color: #fff;
 }
@@ -522,7 +551,7 @@
 
 .gl.lgx .gl-scrim {
   background:
-    radial-gradient(95rem 62rem at 100% 0%, rgba(3, 6, 14, 0.82) 0%, rgba(3, 6, 14, 0.45) 45%, transparent 75%),
+    radial-gradient(100rem 85rem at 100% 0%, rgba(3, 6, 14, 0.82) 0%, rgba(3, 6, 14, 0.55) 45%, transparent 78%),
     linear-gradient(0deg, rgba(3, 6, 14, 0.88) 0%, rgba(3, 6, 14, 0.45) 26%, transparent 44%);
 }
 
@@ -590,10 +619,10 @@
  * times (the object box from photo-layout.json is set inline).
  */
 .gl.lgx .ph-object {
-  left: 3% !important;
-  top: 5% !important;
-  width: 56% !important;
-  height: 69% !important;
+  left: 4rem !important;
+  top: 4rem !important;
+  width: calc(100% - 92rem) !important;
+  height: calc(100% - 36rem) !important;
 }
 
 .gl.lgx .gl-art-piece {
@@ -864,6 +893,10 @@
     width: auto;
   }
 
+  .ct.mk .ct-table {
+    top: 74rem;
+  }
+
   /* Kids: clouds stacked under the clock, the cards in two rows. */
   .kd.lgx {
     --extra: max(0rem, 100% - 160rem);
@@ -880,12 +913,12 @@
 
   .kd-cloud.lg-sun {
     left: 3rem;
-    top: calc(24rem + var(--extra) / 6);
+    top: calc(20.5rem + var(--extra) / 6);
   }
 
   .kd-cloud.lg-wxc {
     right: 6rem;
-    top: calc(28rem + var(--extra) / 6);
+    top: calc(25rem + var(--extra) / 6);
   }
 
   .kd-cloud.lg-now,
@@ -893,23 +926,23 @@
     left: 8rem;
     right: auto;
     width: 84rem;
-    height: 29rem;
+    height: 27rem;
   }
 
   .kd-cloud.lg-now {
-    top: calc(45rem + var(--extra) / 3);
+    top: calc(43rem + var(--extra) / 3);
   }
 
   .kd-cloud.lg-next {
-    top: calc(76rem + var(--extra) / 2);
+    top: calc(71rem + var(--extra) / 2);
   }
 
   .kd.lgx .kd-cards {
     left: 4rem;
     right: 4rem;
-    top: calc(107rem + var(--extra) * 2 / 3);
+    top: calc(99.5rem + var(--extra) * 2 / 3);
     flex-wrap: wrap;
-    row-gap: 2.6rem;
+    row-gap: 2.4rem;
   }
 
   .lg-next .kd-big b {
@@ -918,11 +951,34 @@
 
   .kd.lgx .kd-card {
     flex: 0 0 28rem;
-    padding: 1.4rem 0 1.6rem;
+    padding: 1.2rem 0 1.4rem;
+  }
+
+  .kd.lgx .kd-card-name {
+    font-size: 3.4rem;
   }
 
   .kd.lgx .kd-card-time {
-    font-size: 7.6rem;
+    font-size: 7rem;
+  }
+
+  .kd.lgx .kd-card-label {
+    font-size: 2.2rem;
+  }
+
+  /* A lower strip of grass, so the cards clear the mosque and flowers. */
+  .kd.lgx .kd-ground {
+    height: 12rem;
+  }
+
+  .kd.lgx .kd-flower {
+    bottom: 5rem;
+  }
+
+  .kd.lgx .kd-mosque {
+    bottom: 3.5rem;
+    width: 12rem;
+    height: 11rem;
   }
 
   /* Gallery: the five times as a list on the glass. */
@@ -993,6 +1049,15 @@
     height: auto;
     font-size: 34rem;
     --art-max-w: 90rem;
+  }
+
+  .gl.lgx.mk .ph-object {
+    top: 52rem !important;
+    height: calc(100% - 132rem) !important;
+  }
+
+  .gl.lgx.mk .gl-art-piece {
+    top: 54rem;
   }
 
   .stage.lg .tk-dua-card {

@@ -11,6 +11,9 @@ import { STARS } from './NightTheme';
 
 const DAYLIT = new Set(['sunrise', 'duha', 'dhuhr', 'jumuah', 'asr']);
 
+/** `mk` while the makruh notice shows, so the layout can make room for it. */
+const mk = (st: ClockState) => (st.makruh && settings.value.makruhBadge ? 'mk' : '');
+
 const nameOf = (m: DayMark) => PERIOD_NAMES[m.name].toUpperCase();
 
 /** A fast ends at this Maghrib or starts at this Fajr: judged by the mark's own day, like the countdowns. */
@@ -93,7 +96,7 @@ const nextMark = (st: ClockState) => dayMarks(st).find((m) => m.next)!;
 export function ClassicLarge({ st }: { st: ClockState }) {
   const next = nextMark(st);
   return (
-    <div class="cl lgx">
+    <div class={`cl lgx ${mk(st)}`}>
       <div class="cl-pattern" />
       <div class="cl-band" />
       <div class="cl-glow" />
@@ -136,7 +139,7 @@ export function CalligraphyLarge({ st, bg: pinned }: { st: ClockState; bg?: Phot
   const bg = pinned ?? backgroundFor(st.period.bg, st.now);
   const tone = bg?.tones.calligraphy ?? 'light';
   return (
-    <div class={`ct tone-${tone} p-${st.period.bg} lgx`}>
+    <div class={`ct tone-${tone} p-${st.period.bg} lgx ${mk(st)}`}>
       <div class="ct-photo">
         <Crossfade k={bg?.id ?? st.period.bg} ms={2500}>
           {bg && <PhotoView photo={bg} layout="calligraphy" />}
@@ -231,6 +234,17 @@ export function KidsLarge({ st }: { st: ClockState }) {
               <div class="kd-card-time">
                 <T d={m.at} />
               </div>
+              {m.name === 'jumuah' && st.jumuah.length > 0 && (
+                <div class="kd-card-label">
+                  prayer{' '}
+                  {st.jumuah.map((d, i) => (
+                    <>
+                      {i > 0 && ' & '}
+                      <T d={d} />
+                    </>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
       </div>
@@ -246,7 +260,7 @@ export function GalleryLarge({ st, piece: pinned }: { st: ClockState; piece?: Pi
   const photo = piece?.kind === 'photo' ? piece.photo : null;
   const next = nextMark(st);
   return (
-    <div class={`gl ${photo?.fit ?? ''} ${piece?.kind === 'art' ? 'art' : ''} lgx`}>
+    <div class={`gl ${photo?.fit ?? ''} ${piece?.kind === 'art' ? 'art' : ''} lgx ${mk(st)}`}>
       <Crossfade k={piece?.id ?? 'none'} ms={2500}>
         {piece && (piece.kind === 'photo' ? <PhotoView photo={piece.photo} layout="gallery" /> : <ArtPiece art={piece.art} />)}
       </Crossfade>
