@@ -279,10 +279,11 @@
   stroke: rgba(255, 255, 255, 0.18);
 }
 
+/* No transition: the arc moves with the countdown once a second, and a one-second transition restarted every
+   second never stops (the medal redrawn at the display's rate, all day, for a move too small to see). */
 .cl-medal-arc .arc {
   stroke: #ffd98a;
   stroke-linecap: round;
-  transition: stroke-dasharray 1s linear;
 }
 
 .cl-medal-name {

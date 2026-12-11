@@ -175,7 +175,8 @@ export const deleteUpload = (id: string) => tx('readwrite', (s) => s.delete(id))
 
 // --- Upload processing ------------------------------------------------------
 
-const MAX_LONG_SIDE = 2400;
+/** A wall tablet's long side: a photo is never shown larger (the bundled library is capped the same, scripts/gallery). */
+const MAX_LONG_SIDE = 1920;
 const THUMB_LONG_SIDE = 640;
 /** Squarer than this, a photo is shown whole (contain) rather than cropped to fill the screen. */
 const MIN_COVER_ASPECT = 1.3;

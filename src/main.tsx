@@ -26,6 +26,7 @@ import './styles/settings.css';
 import { render } from 'preact';
 import { registerSW } from 'virtual:pwa-register';
 import { startAudioController } from './audio';
+import { stepAmbientMotion } from './core/ambient';
 import { holdWakeLock } from './core/kiosk';
 import { effect } from '@preact/signals';
 import { isPreviewing } from './core/clock';
@@ -37,6 +38,7 @@ effect(() => {
   document.documentElement.dataset.text = settings.value.largeText ? 'large' : 'normal';
 });
 
+stepAmbientMotion();
 void loadMedia();
 startWeather();
 startAudioController();

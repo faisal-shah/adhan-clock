@@ -1,6 +1,6 @@
 {
   "defaults": {
-    "maxLongSide": 2400,
+    "maxLongSide": 1920,
     "minLongSide": 1920,
     "sizeStep": 0.9,
     "quality": 80,

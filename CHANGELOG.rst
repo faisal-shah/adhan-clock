@@ -61,6 +61,16 @@ Added
 Fixed
 ~~~~~
 
+- The clock no longer keeps a tablet's processor busy. The slow
+  decorations (the night sky's stars, the calligraphy's sheen, photo
+  pans, rays, the kids theme's scenery, the athan's motes and zoom) move
+  on twice a second instead of at the display's rate, and the classic
+  medal's arc moves with the countdown instead of being redrawn every
+  frame. On a Galaxy Tab A (SM-P580) in Cromite, every theme went from
+  150-280% CPU to 22-38%. Calm motion still stops the decorations.
+- Photos are at most 1920 pixels on the long side, a wall tablet's
+  screen: the library is 3 MB smaller, and uploads are scaled the same.
+
 - Choosing a daytime theme during the calligraphy time after an athan had
   no visible effect until that time ended; it now ends the calligraphy time
   and shows the chosen theme. Settings → Display says when the calligraphy

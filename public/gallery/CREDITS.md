@@ -16,7 +16,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.unsplash.com/photo-1661935602338-64c38771ca09>
 - License: [Unsplash License](https://unsplash.com/license)
 - Caption facts: Background manifest subject (Ortaköy Mosque and the Bosphorus Bridge, Istanbul); Wikipedia: Ortaköy Mosque built 1854–1856
-- Changes: resized to 2400×1800, WebP
+- Changes: resized to 1920×1440, WebP
 
 ### `puchong-lake.webp` — Lakeside Mosque
 
@@ -27,7 +27,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.unsplash.com/photo-1618671308741-24dedf9253a4>
 - License: [Unsplash License](https://unsplash.com/license)
 - Caption facts: Unsplash photo page: location 'Puchong, Selangor, Malaysia', title 'white dome building near body of water during sunset'
-- Changes: mirrored horizontally, resized to 2400×1600, WebP
+- Changes: mirrored horizontally, resized to 1920×1280, WebP
 
 ### `putra.webp` — Putra Mosque
 
@@ -38,7 +38,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/338416/pexels-photo-338416.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Background manifest subject (Putra Mosque, Putrajaya); Wikipedia: Putra Mosque built 1997–1999
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `kul-sharif.webp` — Kul Sharif Mosque
 
@@ -49,7 +49,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.unsplash.com/photo-1770904128875-63e0764ca813>
 - License: [Unsplash License](https://unsplash.com/license)
 - Caption facts: Background manifest subject (Kul Sharif Mosque, Kazan); Wikipedia: Kul Sharif Mosque opened 2005
-- Changes: mirrored horizontally, resized to 2400×1600, WebP
+- Changes: mirrored horizontally, resized to 1920×1280, WebP
 
 ### `mardin-grand.webp` — Grand Mosque of Mardin
 
@@ -60,7 +60,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/38981896/pexels-photo-38981896.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Pexels description: 'historic minaret in Mardin, Türkiye, set against a vast golden landscape'; background manifest subject
-- Changes: resized to 2400×1601, WebP
+- Changes: resized to 1920×1281, WebP
 
 ### `badshahi.webp` — Badshahi Mosque
 
@@ -71,7 +71,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.unsplash.com/photo-1601399681546-ff2983a355c3>
 - License: [Unsplash License](https://unsplash.com/license)
 - Caption facts: Background manifest subject (Badshahi Mosque, Lahore); Wikipedia: Badshahi Mosque built 1671–1673
-- Changes: mirrored horizontally, resized to 2400×1594, WebP
+- Changes: mirrored horizontally, resized to 1920×1275, WebP
 
 ### `suleymaniye.webp` — Süleymaniye Mosque
 
@@ -82,7 +82,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/23227976/pexels-photo-23227976.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Background manifest subject (Süleymaniye Mosque, Istanbul, with a crescent moon); Wikipedia: built 1550–1557
-- Changes: cropped to x 0.08–0.78, y 0.00–0.78 of the frame, resized to 2400×1500, WebP
+- Changes: cropped to x 0.08–0.78, y 0.00–0.78 of the frame, resized to 1920×1200, WebP
 
 ### `shah-alam.webp` — Sultan Salahuddin Abdul Aziz Mosque
 
@@ -93,7 +93,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/20502452/pexels-photo-20502452.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Background manifest subject (Sultan Salahuddin Abdul Aziz Mosque, Shah Alam); Wikipedia: completed 1988
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `taksim.webp` — Taksim Mosque
 
@@ -104,7 +104,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/16942661/pexels-photo-16942661.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Background manifest subject (Taksim Mosque, Istanbul); Wikipedia: Taksim Mosque opened 2021
-- Changes: mirrored horizontally, resized to 2400×1600, WebP
+- Changes: mirrored horizontally, resized to 1920×1280, WebP
 
 ### `sheikh-lotfollah.webp` — Sheikh Lotfollah Mosque
 
@@ -126,7 +126,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/a/a3/Mezquita_de_Nasirolmolk%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_66-68_HDR.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description: built 1876 to 1888 by order of Mirza Hasan Ali (Nasir ol Molk)
-- Changes: resized to 2160×1450, WebP
+- Changes: resized to 1920×1289, WebP
 
 ### `dome-of-the-rock.webp` — Dome of the Rock
 
@@ -137,7 +137,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/a/a3/Jerusalem-2013-Temple_Mount-Dome_of_the_Rock_%26_Chain.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description (Dome of the Rock with the Dome of the Chain in front); Wikidata Q172077 inception 691
-- Changes: resized to 2400×1598, WebP
+- Changes: resized to 1920×1278, WebP
 
 ### `ibn-tulun.webp` — Mosque of Ibn Tulun
 
@@ -148,7 +148,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/e/e0/Kairo_Ibn_Tulun_Moschee_BW_5.jpg>
 - License: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - Caption facts: Commons description 'Cairo, Ibn Tulun Mosque'; Wikidata Q915413 inception 879
-- Changes: resized to 2400×1567, WebP
+- Changes: resized to 1920×1254, WebP
 
 ### `cordoba.webp` — Great Mosque of Córdoba
 
@@ -159,7 +159,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/8/85/Mosque%E2%80%93Cathedral_of_C%C3%B3rdoba_-_Hypostyle_hall_%286%29.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description (hypostyle hall of the Mosque–Cathedral of Córdoba); Wikidata Q33200 inception 786
-- Changes: resized to 2400×1724, WebP
+- Changes: resized to 1920×1379, WebP
 
 ### `shah-jahan-thatta.webp` — Shah Jahan Mosque
 
@@ -181,7 +181,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/c/c5/Great_Mosque_of_Kairouan_minaret_view_01.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description; Wikidata Q1255269 inception 670
-- Changes: resized to 2400×1767, WebP
+- Changes: resized to 1920×1414, WebP
 
 ### `bibi-khanym.webp` — Bibi-Khanym Mosque
 
@@ -192,7 +192,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/f/ff/Northern_dome_of_Bibi-Khanym_Mosque_01.jpg>
 - License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: Commons description; Wikidata Q679218 inception 1404
-- Changes: resized to 2400×2400, WebP
+- Changes: resized to 1920×1920, WebP
 
 ### `xian.webp` — Great Mosque of Xi'an
 
@@ -203,7 +203,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/2/22/1_great_mosque_xian_2011.JPG>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description: Great Mosque of Xi'an, Chinese gardens, pavilions
-- Changes: resized to 1944×1294, WebP
+- Changes: resized to 1920×1278, WebP
 
 ### `hassan-ii.webp` — Hassan II Mosque
 
@@ -214,7 +214,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/e/e5/Whispers_of_Gold_-_Hassan_II_Mosque_at_Dusk.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description (minaret at dusk framed by arches); Wikidata Q41346 inception 1993
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `omar-ali-saifuddien.webp` — Sultan Omar Ali Saifuddien Mosque
 
@@ -225,7 +225,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/5/59/Sultan_Omar_Ali_Saifuddin_Mosque_02.jpg>
 - License: [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - Caption facts: Commons description: dusk at the mosque in Brunei on the eve of Ramadan
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `masjid-nabawi.webp` — The Prophet's Mosque
 
@@ -236,7 +236,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/b/bc/Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_%28Al_Masjid-e-Nabawi%29.jpg>
 - License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: Commons description (the Green Dome at Al-Masjid an-Nabawi); Wikidata Q486080, Q727042
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `djenne.webp` — Great Mosque of Djenné
 
@@ -247,7 +247,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/f/f1/MaliDjenn%C3%A9Mosqu%C3%A9e.JPG>
 - License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Caption facts: Commons description; Wikidata Q683632 inception 1906
-- Changes: cropped to x 0.00–0.92, y 0.00–1.00 of the frame, resized to 2400×1208, WebP
+- Changes: cropped to x 0.00–0.92, y 0.00–1.00 of the frame, resized to 1920×966, WebP
 
 ## Seekers of Knowledge
 
@@ -260,7 +260,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/3/37/Birmingham_Quran_manuscript_full.jpg>
 - License: Public domain
 - Caption facts: Commons description (folios 1–2, chapters 18–20; parchment carbon-dated 568–645); Wikidata Q20722902
-- Changes: resized to 2400×1561, WebP
+- Changes: resized to 1920×1249, WebP
 
 ### `quran-stand.webp` — Stand for a Qur'an Manuscript
 
@@ -271,7 +271,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/is/original/DP231243.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 10.218 (object 446151): title, date, place
-- Changes: resized to 1933×2400, WebP
+- Changes: resized to 1546×1920, WebP
 
 ### `kashmir-quran.webp` — Qur'an Manuscript
 
@@ -293,7 +293,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/b/ba/Hermitage_hall_389_-_05.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description (Winter Palace, Hall 389): Quran, Turkey, 1234 AH / 1818–1819, scribe Ibrahim as-Sururi; rahle (book stand), Turkey, 19th century. Cropped above the museum's label cards
-- Changes: cropped to x 0.00–1.00, y 0.00–0.74 of the frame, resized to 2400×1706, WebP
+- Changes: cropped to x 0.00–1.00, y 0.00–0.74 of the frame, resized to 1920×1365, WebP
 
 ### `al-attarine.webp` — Al-Attarine Madrasa
 
@@ -315,7 +315,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/a/a3/Ben_Youssef_Madrasa_DSCF5986.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description; Wikidata Q1560540 inception 1565
-- Changes: resized to 1944×1458, WebP
+- Changes: resized to 1920×1440, WebP
 
 ### `kufic-folio.webp` — Qur'an Manuscript Folio
 
@@ -326,7 +326,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://openaccess-cdn.clevelandart.org/1993.39/1993.39_print.jpg>
 - License: [CC0 1.0 (Cleveland Museum of Art Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: Cleveland Museum of Art record 1993.39: Qur'an Manuscript Folio, 800s. North Africa, Aghlabid or Abbasid, 9th century. Gold, ink and colors on parchment; sheet: 26.7 x 36.3 cm (10 1/2 x 14 5/16 in.). The Cleveland Museum of Art, The Severance and Greta Millikin Purchase Fund, 1993.39
-- Changes: resized to 2400×1787, WebP
+- Changes: resized to 1920×1430, WebP
 
 ## Treasures of Islamic Civilization
 
@@ -339,7 +339,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/is/original/DP251197.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 38.149.1 (object 449533): title, date, place
-- Changes: resized to 2400×1937, WebP
+- Changes: resized to 1920×1550, WebP
 
 ### `turban-helmet.webp` — Turban Helmet
 
@@ -350,7 +350,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/aa/original/DP147136.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 04.3.210 (object 21976): title, date, place
-- Changes: resized to 2397×2400, WebP
+- Changes: resized to 1918×1920, WebP
 
 ### `ottoman-saber.webp` — Saber
 
@@ -361,7 +361,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/aa/original/DP160328.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 36.25.1297 (object 24320): title, date, place
-- Changes: resized to 1862×2400, WebP
+- Changes: resized to 1490×1920, WebP
 
 ### `rasulid-astrolabe.webp` — Astrolabe of ‘Umar ibn Yusuf al-Muzaffari
 
@@ -372,7 +372,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/is/original/DP170386.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 91.1.535a–h (object 444408): title, date, place
-- Changes: resized to 1797×2400, WebP
+- Changes: resized to 1438×1920, WebP
 
 ### `barquq-lamp.webp` — Mosque Lamp of Sultan Barquq
 
@@ -383,7 +383,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/is/original/DP123180.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 17.190.989 (object 447004): title, date, place
-- Changes: resized to 1976×2400, WebP
+- Changes: resized to 1581×1920, WebP
 
 ### `isfahan-mihrab.webp` — Mihrab (Prayer Niche)
 
@@ -405,7 +405,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/6/64/Khalili_Collection_Hajj_Kabah_curtain.jpg>
 - License: [CC BY-SA 3.0 igo](https://creativecommons.org/licenses/by-sa/3.0/igo/)
 - Caption facts: Commons description (Khalili Collections partnership upload): Curtain for Door of the Ka'bah, Cairo, Egypt, 1015 AH (1606 AD)
-- Changes: resized to 1060×1944, WebP
+- Changes: resized to 1047×1920, WebP
 
 ### `blue-quran.webp` — Folio from the Blue Qur'an
 
@@ -416,7 +416,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.metmuseum.org/CRDImages/is/original/DP167100.jpg>
 - License: [CC0 1.0 (The Met Open Access)](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: The Met collection record 2004.88 (object 454662): title, date, place
-- Changes: resized to 2400×1828, WebP
+- Changes: resized to 1920×1462, WebP
 
 ### `iznik-tiles.webp` — Iznik Wall Tiles
 
@@ -460,7 +460,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/5/53/Topkap%C4%B1_Dagger.jpg>
 - License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Caption facts: Commons description: emerald-studded jambiya made in 1746 by Ottoman craftsmen as a gift for the Shah of Persia; Topkapı Palace
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ## Lands of Islam
 
@@ -473,7 +473,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.unsplash.com/photo-1762999823430-8a1aa4ffc1a4>
 - License: [Unsplash License](https://unsplash.com/license)
 - Caption facts: Background manifest subject (Taj Mahal and its mosque, Agra); Wikipedia: Taj Mahal built 1632–1653
-- Changes: resized to 2400×1350, WebP
+- Changes: resized to 1920×1080, WebP
 
 ### `mardin-haze.webp` — Mardin
 
@@ -484,7 +484,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/3999933/pexels-photo-3999933.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Pexels description: 'historic minaret tower in Mardin, Turkey surrounded by fog'
-- Changes: mirrored horizontally, resized to 2400×1599, WebP
+- Changes: mirrored horizontally, resized to 1920×1279, WebP
 
 ### `sundown-minaret.webp` — Minaret at Sundown
 
@@ -495,7 +495,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/8062986/pexels-photo-8062986.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Pexels description: 'silhouette of a mosque tower against a vibrant sunset with mountain silhouettes'
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `istanbul-sunset.webp` — Istanbul at Sunset
 
@@ -506,7 +506,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.unsplash.com/photo-1517480117385-7aece0d15d16>
 - License: [Unsplash License](https://unsplash.com/license)
 - Caption facts: Unsplash photo page: description 'Sunset in Istanbul', location Istanbul, Turkey
-- Changes: mirrored horizontally, resized to 2400×1600, WebP
+- Changes: mirrored horizontally, resized to 1920×1280, WebP
 
 ### `lahore-stars.webp` — Lahore by Starlight
 
@@ -517,7 +517,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://images.pexels.com/photos/14829579/pexels-photo-14829579.jpeg>
 - License: [Pexels License](https://www.pexels.com/license/)
 - Caption facts: Pexels description: 'the Milky Way illuminating the night sky over a mosque silhouette in Lahore, Pakistan'
-- Changes: resized to 2400×1601, WebP
+- Changes: resized to 1920×1281, WebP
 
 ### `minaret-of-jam.webp` — Minaret of Jam
 
@@ -528,7 +528,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/2/21/Jam_minaret_ghor_province_Afghanistan.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description; Wikidata Q192981 inception 1194
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `ishak-pasha.webp` — Ishak Pasha Palace
 
@@ -539,7 +539,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/9/93/Do%C4%9Fubayaz%C4%B1t%2C_palazzo_di_ishak_pasha%2C_1685-1784%2C_veduta_esterna_da_est_02.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description 'Ishak Pasha Palace'; file title gives Doğubayazıt, 1685–1784, view from the east
-- Changes: resized to 2400×1634, WebP
+- Changes: resized to 1920×1307, WebP
 
 ### `nizwa.webp` — Friday Mosque, Nizwa
 
@@ -550,7 +550,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/0/07/Nizwa_Fort_and_Minaret_of_Friday_Mosque.JPG>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description: minaret of the Friday Mosque seen from Nizwa Fort, Oman
-- Changes: resized to 2400×1585, WebP
+- Changes: resized to 1920×1268, WebP
 
 ### `umm-al-fahm.webp` — Umm al-Fahm
 
@@ -561,7 +561,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/d/d8/Sunsets_of_Umm_al-Fahm6.JPG>
 - License: [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Caption facts: Commons description: Umm al-Fahm skyline at sunset
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP
 
 ### `chinguetti.webp` — Chinguetti Mosque
 
@@ -572,7 +572,7 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/1/11/%D9%85%D8%B3%D8%AC%D8%AF_%D8%B4%D9%86%D9%82%D9%8A%D8%B7_%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A.jpg>
 - License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Caption facts: Commons description (Arabic): built in the 13th or 14th century in the Chinguetti oasis, Adrar, Mauritania
-- Changes: resized to 2400×1800, WebP
+- Changes: resized to 1920×1440, WebP
 
 ### `kalyan-minaret.webp` — Kalyan Minaret
 
@@ -583,4 +583,4 @@ from the sources listed under *Caption facts*. Personal, non-commercial use.
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/c/c9/Kalan_Minaret_02.jpg>
 - License: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - Caption facts: Commons description; Wikidata Q4294007 inception 1127
-- Changes: resized to 2400×1600, WebP
+- Changes: resized to 1920×1280, WebP

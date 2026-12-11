@@ -79,6 +79,19 @@ during Fajr and current until Dhuhr. Portrait screens with large text get a
 themes have no portrait layout. Taller-than-canvas screens spread the Kids
 clouds and cards with `--extra`.
 
+## Motion
+
+On a wall tablet (Mali-T830 class GPU) any change on screen costs a
+full-screen composite, so motion at the display's rate costs one to two
+cores however small it is. `core/ambient.ts` holds every animation or
+transition that loops forever or takes 10 s or more for one pass and moves
+it on every 500 ms; one stepped to its end is finished. Quicker ones play as
+the browser plays them, so nothing quick may run without end or restart
+itself every second: the classic medal's arc has no transition, as it moves
+once a second with the countdown (`tests/e2e/ambient.spec.ts`). Measure on
+the tablet: `top` over adb for Cromite's processes, and
+`document.getAnimations()` over its DevTools socket.
+
 ## Visual verification
 
 Run the dev server in tmux (`tmux new -d -s adhan-dev 'npx vite --port 5173
