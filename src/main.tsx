@@ -30,6 +30,7 @@ import { stepAmbientMotion } from './core/ambient';
 import { holdWakeLock } from './core/kiosk';
 import { effect } from '@preact/signals';
 import { isPreviewing } from './core/clock';
+import { busyNow } from './rules';
 import { clock, loadMedia, settings, settingsOpen, startWeather, viewer } from './store';
 import { App } from './ui/App';
 
@@ -45,9 +46,10 @@ startAudioController();
 holdWakeLock();
 
 // New deploys install in the background; reload only when nothing is on
-// screen that a reload would interrupt: an athan sequence, settings, the
-// full-screen viewer or a preview.
-const busy = () => !!clock.value?.takeover || settingsOpen.value || !!viewer.value || isPreviewing();
+// screen that a reload would interrupt (rules.ts busyNow): an athan
+// sequence, now or within a few minutes, settings, the full-screen viewer
+// or a preview.
+const busy = () => busyNow(clock.value, { settings: settingsOpen.value, viewer: !!viewer.value, previewing: isPreviewing() });
 const updateSW = registerSW({
   onNeedRefresh() {
     const tryReload = () => {

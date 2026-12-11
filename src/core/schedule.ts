@@ -119,6 +119,12 @@ export interface ClockState {
   period: Period;
   countdown: Countdown;
   takeover: Takeover | null;
+  /**
+   * When the next phase of the athan sequence after now starts (a countdown,
+   * an athan, the tahajjud athan): a reload waits for one starting soon,
+   * and a settings preview ends before it.
+   */
+  nextTakeover: Date | null;
   theme: ThemeKey;
   /**
    * While the calligraphy window or the night hours cover the daytime theme,
@@ -249,19 +255,16 @@ function prayerPhases(slot: Slot, s: Settings, athanLength: AthanLength): PhaseS
   return spans;
 }
 
-function takeoverAt(
-  now: Date,
-  allSlots: Slot[],
-  days: Days,
-  s: Settings,
-  athanLength: AthanLength,
-  dismissed: ReadonlySet<string>,
-): Takeover | null {
-  const n = now.getTime();
+/**
+ * Every phase of the athan sequence around now, as takeovers: each prayer's
+ * of yesterday, today and tomorrow, then the tahajjud athans of the last two
+ * nights when it is on. Not dismissed ones only.
+ */
+function takeovers(allSlots: Slot[], days: Days, s: Settings, athanLength: AthanLength, dismissed: ReadonlySet<string>) {
+  const all: Takeover[] = [];
   for (const slot of allSlots) {
-    const span = prayerPhases(slot, s, athanLength).find((p) => n >= p.start && n < p.end);
-    if (span && !dismissed.has(phaseId({ id: slot.id, phase: span.phase }))) {
-      return {
+    for (const span of prayerPhases(slot, s, athanLength)) {
+      all.push({
         id: slot.id,
         kind: 'prayer',
         name: slot.name,
@@ -271,31 +274,28 @@ function takeoverAt(
         phaseEnd: new Date(span.end),
         athan: slot.athan,
         iqamah: slot.iqamah,
-      };
+      });
     }
   }
   if (s.tahajjud.enabled) {
+    const len = athanLength('tahajjud');
     for (const day of [days.yesterday, days.today]) {
-      const id = `${dayKey(day.date)}:tahajjud`;
       const start = day.lastThird.getTime();
-      const len = athanLength('tahajjud');
       const end = start + (len === null ? SILENT_ATHAN_SCREEN : len > 0 ? len * SEC : FALLBACK_ATHAN_LENGTH);
-      if (!dismissed.has(phaseId({ id, phase: 'athan' })) && n >= start && n < end) {
-        return {
-          id,
-          kind: 'tahajjud',
-          name: 'tahajjud',
-          prayer: null,
-          phase: 'athan',
-          phaseStart: day.lastThird,
-          phaseEnd: new Date(end),
-          athan: day.lastThird,
-          iqamah: null,
-        };
-      }
+      all.push({
+        id: `${dayKey(day.date)}:tahajjud`,
+        kind: 'tahajjud',
+        name: 'tahajjud',
+        prayer: null,
+        phase: 'athan',
+        phaseStart: day.lastThird,
+        phaseEnd: new Date(end),
+        athan: day.lastThird,
+        iqamah: null,
+      });
     }
   }
-  return null;
+  return all.filter((t) => !dismissed.has(phaseId(t)));
 }
 
 /** Whether `d`'s day is in Ramadan (or Ramadan mode is on). */
@@ -357,7 +357,10 @@ export function clockState(
   }
 
   const period = periodAt(now, days, slots);
-  const takeover = takeoverAt(now, all, days, s, athanLength, dismissed);
+  const phases = takeovers(all, days, s, athanLength, dismissed);
+  const takeover = phases.find((t) => n >= t.phaseStart.getTime() && n < t.phaseEnd.getTime()) ?? null;
+  const later = phases.map((t) => t.phaseStart.getTime()).filter((t) => t > n);
+  const nextTakeover = later.length ? new Date(Math.min(...later)) : null;
 
   let theme: ThemeKey = s.dayTheme;
   let themeUntil = nightEnd(now, days, s);
@@ -385,6 +388,7 @@ export function clockState(
     period,
     countdown,
     takeover,
+    nextTakeover,
     theme,
     themeUntil,
     makruh: makruhAt(now, days.today),

@@ -1,11 +1,20 @@
 import { useState } from 'preact/hooks';
-import { stopAthan } from '../../audio';
 import { nextHijriDate } from '../../core/calendar';
 import type { CalligraphyArt } from '../../core/media';
 import { addDays, computeDay, startOfDay } from '../../core/prayer';
 import { PERIOD_NAMES, periodMoment, type ClockState, type PeriodKey } from '../../core/schedule';
 import { GALLERY_CATEGORIES, type ThemeKey } from '../../core/settings';
-import { calligraphyArt, photos, removeUpload, settings, settingsOpen, startPreview, viewer, type ViewItem } from '../../store';
+import {
+  calligraphyArt,
+  photos,
+  previewRefusal,
+  removeUpload,
+  settings,
+  settingsOpen,
+  startPreview,
+  viewer,
+  type ViewItem,
+} from '../../store';
 import { Phrase } from '../parts';
 import { viewLabel } from '../Viewer';
 import { Segmented } from './controls';
@@ -80,20 +89,21 @@ function moments(st: ClockState): { title: string; note: string; items: Moment[]
 }
 
 function MomentsTab({ st }: { st: ClockState }) {
+  // A preview never holds off the real athan sequence: none starts during it or just before it (store.ts startPreview).
+  const refused = previewRefusal();
   const go = (m: Moment) => {
-    stopAthan();
-    startPreview(m.at, m.theme ?? null);
-    settingsOpen.value = false;
+    if (startPreview(m.at, m.theme ?? null)) settingsOpen.value = false;
   };
   return (
     <>
+      {refused && <p class="panel-warn">{refused}</p>}
       {moments(st).map((g) => (
         <div class="pv-group">
           <div class="panel-sub">{g.title}</div>
           <p class="panel-note">{g.note}</p>
           <div class="preview-grid">
             {g.items.map((m) => (
-              <button class="btn" onClick={() => go(m)}>
+              <button class="btn" disabled={!!refused} onClick={() => go(m)}>
                 {m.label}
               </button>
             ))}

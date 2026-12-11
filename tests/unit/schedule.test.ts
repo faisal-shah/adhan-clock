@@ -163,6 +163,19 @@ describe('clockState', () => {
     expect(state(new Date(lastThird.getTime() + 10_000), on).takeover?.kind).toBe('tahajjud');
     expect(state(new Date(lastThird.getTime() + 10_000)).takeover).toBeNull();
   });
+
+  it('says when the next phase of the sequence starts, not counting a dismissed one', () => {
+    const asr = state(at('14:00')).next.athan.getTime();
+    expect(state(at('14:00')).nextTakeover?.getTime()).toBe(asr - 60_000);
+    // Inside a phase, the next one starts where it ends (the athan's 200 s, then the dua).
+    const dhuhr = state(at('12:00')).slots[1].athan.getTime();
+    expect(state(new Date(dhuhr + 10_000)).nextTakeover?.getTime()).toBe(dhuhr + 200_000);
+    // After Isha's sequence, tomorrow's Fajr countdown.
+    const late = state(at('23:30'));
+    expect(late.nextTakeover?.getTime()).toBe(late.next.athan.getTime() - 60_000);
+    const pre = phaseId({ id: state(at('14:00')).next.id, phase: 'pre' });
+    expect(state(at('14:00'), CHICAGO, athan200, new Set([pre])).nextTakeover?.getTime()).toBe(asr);
+  });
 });
 
 describe('dayMarks', () => {

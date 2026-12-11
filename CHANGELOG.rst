@@ -61,6 +61,19 @@ Added
 Fixed
 ~~~~~
 
+- A preview never holds off a real athan: none starts while the athan
+  sequence is on or a minute before it (Settings → Preview says so), and
+  one left running ends 30 seconds before the next real countdown or
+  athan. Starting a preview no longer stops a real athan.
+- An update waits for an athan sequence starting within 3 minutes, not
+  only for one in progress.
+- An athan or chime whose recording could not be fetched (a network
+  blip) is tried again while its phase lasts, instead of being skipped. A
+  sound the browser blocked plays on the next tap only during its phase.
+- Recordings no longer chosen are released from memory.
+- The settings gear sits on a navy disc, so it shows over light photos
+  and themes; the night clock keeps it dim.
+
 - The clock no longer keeps a tablet's processor busy. The slow
   decorations (the night sky's stars, the calligraphy's sheen, photo
   pans, rays, the kids theme's scenery, the athan's motes and zoom) move

@@ -53,9 +53,12 @@
   font-size: 0.75em;
 }
 
-/* Clear of the timetable names along the left edge. */
+/* A smaller disc in the margin, clear of the timetable names along the left edge. */
 .stage.lg .gear {
   left: 0.6rem;
+  width: 4.4rem;
+  height: 4.4rem;
+  padding: 1.1rem;
 }
 
 /* --- Timetable (Classic, Calligraphy) --- */

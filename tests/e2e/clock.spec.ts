@@ -66,6 +66,33 @@ for (const [name, now, settings, selector] of largeScenes) {
   });
 }
 
+for (const [w, h] of [
+  [1280, 800],
+  [800, 1280],
+])
+  for (const [name, now, settings, selector] of largeScenes)
+    test(`large text: the gear covers no text, ${name} at ${w}x${h}`, async ({ page }) => {
+      await page.setViewportSize({ width: w, height: h });
+      await open(page, now, { ...settings, largeText: true });
+      await expect(page.locator(selector)).toBeVisible();
+      const hits = await page.evaluate((sel) => {
+        const gear = document.querySelector('.gear')!.getBoundingClientRect();
+        const out: string[] = [];
+        const walker = document.createTreeWalker(document.querySelector(sel)!, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const n = walker.currentNode;
+          if (!n.textContent!.trim()) continue;
+          const range = document.createRange();
+          range.selectNodeContents(n);
+          for (const b of range.getClientRects())
+            if (b.left < gear.right && b.right > gear.left && b.top < gear.bottom && b.bottom > gear.top)
+              out.push(n.textContent!.trim());
+        }
+        return out;
+      }, selector);
+      expect(hits).toEqual([]);
+    });
+
 test('large text: the timetable lists sunrise and marks the current and next times', async ({ page }) => {
   await open(page, '2026-10-29T14:53:00', { largeText: true });
   await expect(page.locator('.cl-table .lg-row')).toHaveCount(6);
@@ -215,6 +242,60 @@ test('a preview does not silence the real athan later that day', async ({ page }
   await page.clock.runFor(125_000); // to 16:06:15 on the wall clock
   await expect(page.locator('.tk-athan')).toBeVisible();
   await expect.poll(sounding).toBe(true);
+});
+
+/** Record every media element played, from before the page loads; `sounding` says whether one is playing. */
+async function recordPlays(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __played: Set<HTMLMediaElement> };
+    w.__played = new Set();
+    const orig = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__played.add(this);
+      return orig.call(this);
+    };
+  });
+}
+const sounding = (page: Page) => page.evaluate(() => [...(window as any).__played].some((el: HTMLMediaElement) => !el.paused));
+
+test('a preview left running ends before the real athan sequence, which then sounds', async ({ page }) => {
+  // Asr's countdown starts at 16:05: a preview started at 16:03 ends by 16:04:30.
+  await page.clock.install({ time: new Date('2026-10-29T16:03:00-05:00') });
+  await recordPlays(page);
+  const errors = await open(page, '');
+  await openSettings(page, 'Preview');
+  await page.getByRole('button', { name: 'Dhuhr athan' }).click();
+  await expect(page.locator('.preview-bar')).toBeVisible();
+  await page.clock.runFor(95_000);
+  await expect(page.locator('.preview-bar')).toHaveCount(0);
+  await page.clock.runFor(120_000); // to 16:06:35
+  await expect(page.locator('.tk-athan')).toBeVisible();
+  await expect.poll(() => sounding(page)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('previews wait while the real athan sequence is on, and leave its athan sounding', async ({ page }) => {
+  await recordPlays(page);
+  const errors = await open(page, '2026-10-29T12:35:10');
+  await expect.poll(() => sounding(page)).toBe(true);
+  await openSettings(page, 'Preview');
+  await expect(page.locator('.panel-warn')).toContainText('Previews wait until the athan sequence ends.');
+  await expect(page.getByRole('button', { name: 'Asr athan' })).toBeDisabled();
+  expect(await sounding(page)).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('an athan whose recording could not be fetched is tried again while its phase lasts', async ({ page }) => {
+  await recordPlays(page);
+  // The network fails for the first 3 s: the warm-up fetch and the athan's own first try both fail.
+  let refused = 0;
+  const until = Date.now() + 3000;
+  await page.route('**/audio/athan-*.mp3', (r) => (Date.now() < until ? (refused++, r.abort()) : r.fallback()));
+  const errors = await open(page, '2026-10-29T12:35:10');
+  await expect(page.locator('.tk-athan')).toBeVisible();
+  await expect.poll(() => sounding(page), { timeout: 15_000 }).toBe(true);
+  expect(refused).toBeGreaterThanOrEqual(1);
+  expect(errors.filter((e) => !e.includes('ERR_FAILED'))).toEqual([]);
 });
 
 test('Fajr uses the Fajr athan', async ({ page }) => {

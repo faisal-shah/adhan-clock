@@ -42,6 +42,7 @@ import {
   type ThemeKey,
 } from './core/settings';
 import { fetchWeather, type Weather } from './core/weather';
+import { previewEnd } from './rules';
 
 export const settings = signal<Settings>(loadSettings());
 effect(() => saveSettings(settings.value));
@@ -54,7 +55,7 @@ export function updateSettings(patch: (s: Settings) => Partial<Settings>): void 
 export const tick = signal<Date>(now());
 let lastSecond = Math.floor(tick.value.getTime() / 1000);
 setInterval(() => {
-  if (isPreviewing() && Date.now() > previewEndsAt) endPreview();
+  if (isPreviewing() && Date.now() >= previewEndsAt) endPreview();
   const n = now();
   const sec = Math.floor(n.getTime() / 1000);
   if (sec !== lastSecond) {
@@ -158,9 +159,7 @@ export function dismiss(id: string): void {
 /** The real clock's dismissals, set aside while a preview keeps its own. */
 let liveDismissed: ReadonlySet<string> | null = null;
 
-/** Moves the clock to a preview moment, where nothing has been dismissed yet. */
-/** A preview left running ends on its own, so it can't hold off the real athans for long. */
-const PREVIEW_LIMIT = 20 * 60_000;
+/** When the running preview ends itself (rules.ts `previewEnd`), on the wall clock (Date.now()). */
 let previewEndsAt = 0;
 
 /**
@@ -177,10 +176,41 @@ function travel(at: Date | null, theme: ThemeKey | null, ids: ReadonlySet<string
   });
 }
 
-export function startPreview(at: Date, theme: ThemeKey | null): void {
-  previewEndsAt = Date.now() + PREVIEW_LIMIT;
+/**
+ * The clock at the real time (also while a preview has moved `clock`): the
+ * clock's own time, or wall time during a preview (which ends on wall time).
+ * Null before a place is set.
+ */
+function realClock(): ClockState | null {
+  const s = settings.peek();
+  if (!s.place) return null;
+  const at = isPreviewing() ? new Date() : now();
+  return clockState(at, computeDays(at, s), s, athanLength.peek(), liveDismissed ?? dismissed.peek());
+}
+
+/**
+ * Moves the clock to a preview moment, where nothing has been dismissed
+ * yet, until the preview's end (rules.ts `previewEnd`: before the real
+ * clock's next takeover). False when no preview may start: the real athan
+ * sequence is on, or about to be.
+ */
+export function startPreview(at: Date, theme: ThemeKey | null): boolean {
+  const real = realClock();
+  const end = real && previewEnd(real);
+  if (!end) return false;
+  previewEndsAt = Date.now() + (end - real.now.getTime());
   liveDismissed ??= dismissed.value;
   travel(at, theme, new Set());
+  return true;
+}
+
+/** Why no preview can start now, or null (the settings panel says it). */
+export function previewRefusal(): string | null {
+  const real = realClock();
+  if (!real || previewEnd(real)) return null;
+  return real.takeover
+    ? 'Previews wait until the athan sequence ends.'
+    : 'The athan sequence starts in a minute; previews wait until it ends.';
 }
 
 /** Returns to the real clock and what was dismissed there. */

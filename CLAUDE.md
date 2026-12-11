@@ -49,9 +49,21 @@ flowchart LR
   tick, the preview theme and the dismissals in one batch (an effect that saw
   preview time as wall time would mark the real athan as played). A preview
   has its own dismissals (not saved) and its own `previewRun()` number, which
-  keys what the audio controller has played; it ends itself after 20 minutes.
-- New deploys reload only when nothing would be interrupted: no takeover,
-  settings, viewer or preview (`main.tsx`).
+  keys what the audio controller has played. A preview never holds off the
+  real athan sequence: none starts during it or within a minute and a half
+  of it (the settings panel says why, `previewRefusal`), and one left
+  running ends after 20 minutes or 30 s before the real clock's next
+  takeover (`ClockState.nextTakeover`), whichever is first (`previewEnd`
+  in `src/rules.ts`). The end is kept as wall-clock time left, since the
+  clock's own time may come from `?now=`.
+- New deploys reload only when nothing would be interrupted: no takeover now
+  or within 3 minutes, settings, viewer or preview (`busyNow` in
+  `src/rules.ts`, used by `main.tsx`).
+- Each phase's sound starts once (`handled` in `audio.ts`, keyed by preview
+  run, slot and phase, pruned to yesterday on). A recording that could not
+  be fetched is tried again 5 s later while its phase lasts; a play the
+  browser blocked is replayed by the next tap only while its phase lasts.
+  Recordings no longer chosen are let go (their blob URLs revoked).
 - `recordingFor` gives an athan's recording, falling back to the default
   athan when an uploaded one can't be read once `mediaLoaded`; `loadMedia`
   retries failed loads a minute later. Upload writes resolve when the
@@ -78,6 +90,17 @@ during Fajr and current until Dhuhr. Portrait screens with large text get a
 1000x1600 canvas (`html[data-text='large']`, set in `main.tsx`); the normal
 themes have no portrait layout. Taller-than-canvas screens spread the Kids
 clouds and cards with `--extra`.
+
+## Sync with Manwar
+
+Manwar (`faisal-shah/manwar`) runs this clock as its wall's prayer face
+(`src/prayer/`, ported from this repo). Fixes and features go both ways;
+Manwar's copies differ in household settings (place, time format and
+weather unit) and in scoping: every style rule under `.prayer-face`, `pf-`
+prefixed keyframes and shared class names (`.small` is `.pf-small`).
+`styles/large.css` and `themes/LargeThemes.tsx` are the same in both but
+for those differences and two Manwar style rules (see Manwar's CLAUDE.md,
+Large text).
 
 ## Motion
 
